@@ -1,0 +1,40 @@
+<template>
+    <lightning-card  variant="Narrow"  title="Hello" icon-name="standard:user">
+        <div class="slds-p-around_medium">
+
+             <template if:false={isProfileCreated}>
+            <lightning-input label="Full Name" value={fullName} onchange={handleChange} data-id ="fullName" required></lightning-input>
+
+            <lightning-input type="number" label="Age" value={age} onchange={handleChange} data-id ="age" required min="0"></lightning-input>
+
+            <lightning-combobox label="Gender" value={gender} options={genderOptions} onchange={handleChange} data-id ="gender"></lightning-combobox>
+
+            <lightning-textarea label="medical history (short)" value={medicalHistory} onchange={handleChange} data-id="medicalHistory"></lightning-textarea>
+
+            <lightning-input type="checkbox" label="Is the medicine for someone else?"  checked={isForOther} onchange={handleChange} data-id ="isForOther"></lightning-input>   
+
+            <lightning-input label="Address/Location " value={LocationText} onchange={handleChange} data-id ="LocationText"></lightning-input>
+
+        <div>
+            <lightning-button variant="Brand" label="Create Profile" onclick={handleCreate} class="slds-m-left_small" disabled={isloading}></lightning-button>
+        </div>
+
+            <template if:true={isLoading}>
+                <div class="slds-m-left_small">Saving Profile...</div>
+            </template>
+        </template>
+
+        <template if:true={isProfileCreated}>
+            <lightning-layout vertical-align = "start">
+                <lightning-layout-item>
+                    <p><b>Name:</b> {fullName} </p>
+                    <p><b>age:</b> {age} </p>
+                    <p><b>medical history:</b> {fullName} </p>
+                    <p><b>Gender:</b> {medicalHistory} </p>
+                    <p><b>Location:</b> {LocationText} </p>
+                </lightning-layout-item>
+            </lightning-layout>  
+        </template>
+        </div>  
+    </lightning-card>
+</template>

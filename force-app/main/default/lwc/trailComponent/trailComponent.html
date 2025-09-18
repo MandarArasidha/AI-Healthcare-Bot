@@ -1,0 +1,137 @@
+<template>
+
+   <div class="slds-p-around_small"> 
+   <div class="user-one">
+
+<div class="health-care">
+  <h2 class="user-title">Hello {firstName}</h2>
+  <!--<p class="user-address">123 Main St, Springfield</p>-->
+</div>
+</div>
+
+  <div class="bg-shadow">
+
+  
+<!-- ------------------------------------------->
+
+<!--<h3>Health Overview</h3>-->
+
+
+<div class="status-row">
+
+   <div class="heart-rate-card">
+    <div class="heart-title">
+    <h3>❤️ Heart Rate</h3>
+    <h3> </h3>
+    <h3> </h3>
+    <div class="heart-stat">-- bpm  ~ Connect Device</div>
+    </div>
+      
+    </div>
+
+
+    <div class="vitals-column">
+      <div class="blood-sugar-card">
+        <h3>🩸 Blood Sugar</h3>
+      <div class="stat-value">110 mg/dL ~ Connect Whoop</div>
+    </div>
+    
+
+    <div class="blood-pressure-card">
+        <h3>⏱ Blood Pressure</h3>
+        <div class="stat-value">120/80 mmHg ~ Connect Whoop</div>
+      </div>
+
+  </div>
+</div>
+
+<!--<h3>Health Overview</h3>-->
+<!--<h3>Locate vending machine near You</h3>-->
+
+
+<!--<h3>Locate vending machine near You</h3>-->
+<div class="button-container">
+    <section class="nav-tiles-row">
+      <div class="nav-tile orders-tile"  onclick={navigateToOrder}>
+        <span class="icon-orders"></span>
+        
+        <div>Your Orders</div>
+        <img src={imgOrder} class="tile-illustration" alt="Medicine and Orders UI"/>
+        
+      </div>
+      <div class="nav-tile stock-tile" onclick={navigateToMedicines}>
+        <span class="icon-stock"></span>
+        
+        
+        <div>Medicines</div>
+        <img src={imgMed} class="tile-illustration" alt="Medicine and Orders UI"/>
+
+      </div>
+    </section>
+</div>
+
+<div class="button-container">
+  
+<button class="button" onclick={handleNavigate}>
+   <h1>⚡</h1><h2>Your AI Assistant</h2>
+  <div class="hoverEffect">
+    <div></div>
+  </div>
+</button>
+</div>
+
+<h2 class="user-title1">Vending machine near You</h2>
+<div class="button-container">
+<div class="Heathcare2-container">
+  <lightning-map
+  map-markers={mapMarkers}
+  zoom-level="10"
+  markers-title="Location"
+></lightning-map>
+
+</div>
+</div>
+
+<div class="slds-grid slds-wrap">
+        <template if:true={doctors}>
+            <template for:each={doctors} for:item="doctor">
+                <div key={doctor.Id} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-p-around_small">
+                    <lightning-card title={doctor.Name} icon-name="standard:user">
+                        <p class="slds-p-horizontal_small">
+                            
+                            <strong>Specialty:</strong> {doctor.Specialization_c__c} <br />
+                            <strong>Gender:</strong> {doctor.Gender__c} <br />
+                            <strong>City:</strong> {doctor.City__c} <br />
+                            <strong>Phone:</strong> {doctor.Contact_Phone__c }
+                            
+                        </p>
+                    </lightning-card>
+                </div>
+            </template>
+        </template>
+        <template if:true={error}>
+            <div class="slds-text-color_error">{error}</div>
+        </template>
+    </div>
+
+<div class="button-container">
+  <section class="welcome-card-backdrop">
+  <div>
+
+        </div>
+  </section>
+</div>
+
+
+
+
+
+
+
+
+</div>
+<!-- ------------------------------------------->
+
+  </div>
+
+</template>

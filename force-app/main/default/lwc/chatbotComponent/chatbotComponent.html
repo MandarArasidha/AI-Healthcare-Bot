@@ -1,0 +1,94 @@
+<template>
+    <!-- Existing chatbot card -->
+    <lightning-card title="OTC Buddy V-2" icon-name="custom:custom63">
+        <div class="slds-p-around_small chat-container">
+            
+            <!-- Chat History -->
+            <template if:true={chatMessages}>
+                <div class="chat-history slds-m-bottom_medium" role="log" aria-live="polite">
+                    <template for:each={chatMessages} for:item="msg">
+                        <div key={msg.id} class={msg.bubbleClass}>
+                            <!-- line Break for Response-->
+                            <template if:false={msg.isUser}>
+                                <p class="chat-bubble">{msg.text}</p> 
+                            </template>
+                            <template if:true={msg.isUser}>
+                              <p class="chat-text">{msg.text}</p>  
+                            </template>
+                        </div>
+
+                    </template>
+                </div>
+            </template>
+            <!-- Input Area -->
+
+            <div class="chat-input-area slds-grid slds-grid_vertical-align-center slds-grid_align-spread">
+                <lightning-textarea 
+                    class="chat-textarea"
+                    label="Describe the problem..."
+                    value={userPrompt}
+                    onchange={handleInput}
+                    placeholder="Enter your symptoms here"
+                    rows="2"
+                    onkeydown={handleKeyDown}
+                ></lightning-textarea>
+                <lightning-button 
+                    label="Send" 
+                    onclick={handleDiagnose} 
+                    disabled={isSendDisabled}
+                    variant="brand"
+                    class="slds-m-left_small"
+                ></lightning-button>
+            </div>
+
+
+            
+            <template if:true={loading}>
+                <!-- Loading GIF -->
+                <div class="loading-overlay">
+                    <video autoplay loop muted playsinline style="width:50px; height:50px;">
+                        <source src={loadingGifUrl} type="video/mp4" />
+                    </video>
+                 </div>
+                <!-- Loading Spinner -->
+                <!--<div class="slds-align_absolute-center slds-m-top_medium">
+                    <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                </div>-->
+            </template>
+
+            <!-- Error Message -->
+            <template if:true={error}>
+                <div class="slds-text-color_error slds-m-top_medium">{error}</div>
+            </template>
+        </div>
+    </lightning-card>
+
+    
+    <!-- Show Medicine Card if suggestion exists -->
+    <template if:true={medicine}>
+        
+        <lightning-card title={medicine.Name} class="slds-m-around_medium">
+            <div class="slds-p-horizontal_medium">
+                <!-- <p>ID: {medicine.Id}</p>-->
+                <p>Specifications: {medicine.Specifications__c}</p>
+                <p>Price: {medicine.Price__c}</p>
+                <p>Manufacturer: {medicine.Manufacturer__c}</p>
+                <p>ExpiryDate: {medicine.Expiry_Date__c}</p>
+                <!-- Add more fields like Price__c or Description__c if you queried them -->
+            </div>
+            <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+                <button class="slds-button slds-button_brand"
+                        onclick={handleCheckout}><!--perform navigation-->
+                    Checkout
+                </button>
+            </div>
+        </lightning-card>
+        
+    </template>
+    <!-- Error message if something went wrong -->
+    <template if:true={error}>
+        <div class="slds-text-color_error">{error}</div>
+    </template>
+
+                    
+</template>

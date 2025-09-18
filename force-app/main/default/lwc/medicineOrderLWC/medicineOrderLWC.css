@@ -1,0 +1,37 @@
+.custom-card-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    color: var(--lwc-brand-color);
+    gap: 0.015rem; /* Optionally, for modern flex spacing */
+}
+
+.custom-card-title lightning-icon {
+    margin-right: 0.5rem;
+    flex-shrink: 0;
+    fill: currentColor;
+}
+
+@media (max-width: 600px) {
+    .slds-card {
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);  /* Slightly stronger shadow */
+        border-radius: 12px;
+    }
+}
+.custom-card-title span {
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+
+.mono {
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+}
+.qr-image-container img {
+    box-shadow: 0 2px 8px #e0e0e0;
+}
+.slds-card {
+    border-radius: 12px;
+    box-shadow: 0 2px 8px #f0f0f0;
+    background: #fff;
+}

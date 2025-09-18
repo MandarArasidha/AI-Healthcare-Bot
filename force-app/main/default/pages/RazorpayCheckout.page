@@ -1,0 +1,103 @@
+<apex:page standardController="Order__c" extensions="RazorpayCheckoutController" showHeader="false" sidebar="false" docType="html-5.0">
+  
+    
+    <head>
+        <script src="https://checkout.razorpay.com/v1/checkout.js" onload="window.scriptLoaded=true"></script>
+        
+        <script>
+            
+            
+            
+            
+            recordId = ApexPages.currentPage().getParameters().get('recordId');
+        //var amountInPaise = Math.round({!TotalAmount} * 100);
+        
+        //system.debug('recordId',recordId);
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            var sfOrderId = '{!JSENCODE(recordId)}';
+            var razorpayOrderId = '{!JSENCODE(razorpayOrderId)}';
+            
+            console.log('sfOrderId: ' + sfOrderId);
+            console.log('razorpayOrderId: ' + razorpayOrderId);
+        });
+        
+        var sfOrderId = '{!JSENCODE(recordId)}';
+        //console.log('sfOrderId: ' + sfOrderId);
+        var razorpayOrderId = '{!JSENCODE(razorpayOrderId)}';
+        //console.log('razorpayOrderId: ' + razorpayOrderId);
+        
+        function onPaymentSuccess(response) {
+            console.log('Inside onPaymentSuccess : ');
+            var sfOrderId = '{!JSENCODE(recordId)}';
+            var razorpayOrderId = '{!JSENCODE(razorpayOrderId)}'
+            
+            RazorpayCheckoutController.updateOrderPaymentStatus(
+                sfOrderId, razorpayOrderId, response.razorpay_payment_id,
+                
+                function(result, event) {
+                    if(event.status) {
+                        alert('Salesforce order updated successfully!');
+                        	
+                        
+                        window.location.reload();
+                        
+
+                } else {
+                alert('Failed to update Salesforce order: ' + event.message);
+        }
+        }
+        );
+        
+        alert('Payment Successful! Razorpay Payment ID: ' + response.razorpay_payment_id);
+        
+        
+        }
+        
+        function openRazorpayCheckout() {
+            var amountInPaise = Math.round({!TotalAmount} * 100);
+            
+            if({!isPaid}) {
+                alert('Payment has already been completed for this order.');
+                return;
+            }
+            
+            console.log('Checkout Happening with VFs option for Razorpay');
+            var options = {
+                key: 'rzp_test_RBEfmZMMq8moNY', // Enter your Razorpay Key ID here
+                amount: amountInPaise, // Amount in paise (500.00 INR)
+                currency: 'INR',
+                name: 'HealthCarePlus',
+                description: 'Test Transaction',
+                image: 'https://yourdomain.com/logo.png', // Optional
+                order_id: '{!orderId}', // Optional: You can pass server generated order Id here
+                handler: onPaymentSuccess,
+                //handler: function (response){
+                //alert("Payment successful. Razorpay Payment ID: " + response.razorpay_payment_id);
+                // Optionally, notify Salesforce backend here via Remote Action or calling Apex method
+                //},
+                prefill: {
+                    name: '',
+                    email: '',
+                    contact: ''
+                },
+                theme: {
+                    color: '#3399cc'
+                }
+            };
+            var rzp = new Razorpay(options);
+            rzp.open();
+        }
+        
+        
+        </script>
+        
+    </head>
+    
+    <body>
+        <apex:form >
+            <apex:commandButton value="Pay now" onclick="openRazorpayCheckout(); return false;" disabled="{!isPaid}" /><br/>
+            <apex:outputText rendered="{!isPaid}" value="Payment already completed. Thank you!" />
+        </apex:form>
+    </body>
+</apex:page>

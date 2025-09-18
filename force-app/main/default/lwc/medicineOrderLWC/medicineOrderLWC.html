@@ -1,0 +1,175 @@
+<template>
+    
+    
+    <lightning-card>
+        
+        <div slot="title" class="custom-card-title">
+        <lightning-icon icon-name='standard:work_order_item' alternative-text='work_order_item' size='large' title='work_order_item'></lightning-icon>
+        <span>Order Details</span>
+        </div>
+        
+        <div class="slds-card slds-box_shadow-medium slds-m-bottom_medium">
+        <div class="main-container">
+
+            <!-- Contact Info -->
+            <div class="slds-card slds-p-around_medium slds-m-bottom_small slds-border_bottom">
+                <h2 class="slds-text-heading_small slds-m-bottom_xx-small">Contact Info</h2>
+                
+                    <template if:true={customerDetails}>
+
+                        <p>Name:  <b>{customerDetails.Name__c}</b></p>
+                        <p>Age: <b>{customerDetails.Age__c}</b></p>
+                        <p>Gender: <b>{customerDetails.Gender__c}</b></p>
+
+                    </template>
+                
+            </div>
+
+            <!-- Order Status & Details -->
+            <div class="slds-card slds-p-around_medium slds-m-bottom_small slds-border_bottom">
+                <template if:true={order}>
+                <h2 class="slds-text-heading_small slds-m-bottom_xx-small">Order</h2>
+
+                <p>Status: <b>{order.Status__c}</b></p>
+                <p>Total Amount: <b>{order.Total_Amount__c}</b></p>
+
+                <!-- <p>Payment Method: <b>{order.Payment_Method__c}</b></p>-->
+
+                <!--<p >CustomerId: <b>{order.Customer__c}</b></p>-->
+                
+                </template>
+            </div>
+
+            <div class="slds-card slds-p-around_medium slds-m-bottom_small slds-border_bottom">
+                <template if:true={medicineDetailsForOrders}>
+                <h2 class="slds-text-heading_small slds-m-bottom_xx-small">Medicine Details</h2>
+
+                <p>Name: <b>{medicineDetailsForOrders.Name}</b></p>
+                <p>Price: <b>{medicineDetailsForOrders.Price__c}</b></p>
+                <p>Specifications: <b>{medicineDetailsForOrders.Specifications__c}</b></p>
+                <p>Manufacturer: <b>{medicineDetailsForOrders.Manufacturer__c}</b></p>
+                <p>Expiry Date: <b>{medicineDetailsForOrders.Expiry_Date__c}</b></p>
+                
+                
+                </template>
+            </div>
+
+            <!-- Payment Section 
+            <div class="slds-card slds-p-around_medium slds-m-bottom_small slds-border_bottom">
+                <h2 class="slds-text-heading_small slds-m-bottom_xx-small">Payment</h2>
+                <p>Status: <b>{paymentStatus}</b></p>
+                <lightning-button
+                    label="Make Payment"
+                    onclick={handleMakePayment}
+                    variant="brand"
+                    class="slds-m-top_small"
+                ></lightning-button>
+            <template if:true={paymentError}>
+                <p class="slds-text-color_error slds-m-top_small"></p>
+            </template>
+
+            <template if:true={paymentSuccess}>
+                <p class="slds-text-color_success slds-m-top_small">Payment Successful! Payment ID: {paymentId}</p>
+            </template>
+
+            </div>
+            -->
+            
+            <!--
+                    <div class="slds-p-around_medium">
+                       <template if:true={scriptLoaded}>
+                        <lightning-button label="Make Payment" onclick={handleMakePayment} variant="brand"></lightning-button>
+                        </template>
+
+                        <template if:false={scriptLoaded}>
+                         <lightning-spinner alternative-text="Loading payment module..."></lightning-spinner>
+                        </template>
+
+                        <template if:true={paymentError}>
+                            <p class="slds-text-color_error slds-m-top_small">{paymentError}</p>
+                        </template>
+
+                        <template if:true={paymentSuccess}>
+                            <p class="slds-text-color_success slds-m-top_small">Payment Successful! Payment ID: {paymentId}</p>
+                        </template>
+                    </div>
+                -->
+
+             <!-- RazorpayCheckout VF Page
+                <div>
+                     <iframe src="/apex/RazorpayCheckout?recordId={!recordId}" width="100%" height="600px" frameborder="0"></iframe>
+                     
+                </div>
+            --> 
+
+            <!-- 
+                <div class="slds-p-around_medium">
+
+                    <lightning-button label="Pay with Razorpay" onclick={handleMakePayment}></lightning-button>
+                    <template if:true={paymentError}>
+                        <p style="color:red">{paymentError}</p>
+                    </template>
+                    <template if:true={paymentSuccess}>
+                        <p style="color:green">Payment Successful! ID: {paymentId}</p>
+                    </template>
+                
+                </div>
+            -->
+
+            <!-- QR Code Section -->
+
+            
+            
+
+            <div class="slds-card slds-p-around_medium slds-text-align_center">
+                <lightning-button label="Show QR Code" onclick={openQrModal} variant="neutral" class="slds-m-bottom_small"></lightning-button>
+                 <template if:true={payment_status}>   
+                <!-- conditional Rendering If Order.status == 'paid'-->
+                <template if:true={showQR}>
+                    <div class="qr-image-container slds-m-top_small slds-text-align_center">
+                        <img src={qrImageDataUrl} alt="QR Code" style="max-width:220px; width:90vw; height:auto; border-radius:12px; box-shadow:0 2px 8px #e0e0e0;" />
+                        <p class="slds-text-body_small slds-m-top_xx-small">Scan to view order</p>
+                    </div>
+                </template>
+                </template>
+
+                <!-- false condition render
+                <template if:false={payment_status}>
+                    <div class="slds-text-color_error">{error}</div>
+                </template>
+                --> 
+            </div>
+
+
+        </div>
+        </div>
+
+        <!-- Error Section -->
+        <template if:true={error}>
+            <p class="slds-text-color_error slds-p-around_medium">{error}</p>
+        </template>
+    </lightning-card>
+    
+    <div class="slds-card slds-box_shadow-medium slds-m-bottom_medium">
+    <!-- QR Modal -->
+    <template if:true={showQrModal}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading"
+                 class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 id="modal-heading" class="slds-text-heading_medium">Order QR Code</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium slds-text-align_center">
+                    <img src={order.QR_Code_Data__c} alt="QR Code" style="width:90vw; max-width:250px; border-radius:12px;" />
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Close" onclick={closeQrModal}></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    
+    </div>
+</template>

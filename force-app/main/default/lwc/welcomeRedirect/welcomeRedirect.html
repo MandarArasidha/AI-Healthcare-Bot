@@ -1,0 +1,61 @@
+<template>
+    <lightning-card>
+
+    <div class="main-container">
+    <section class="welcome-card">
+      <div class="main-container">
+      
+        <div>
+          <h2>Hi {userName}</h2>
+          <p class="health-status">All clear today! 🚩</p>
+        </div>
+      
+      </div>
+    </section>
+
+      <section class="nav-buttons-row">
+      <button class="nav-btn" onclick={navigateToOrder}>
+        <span class="icon-orders"></span> Your Orders
+      </button>
+      <button class="nav-btn" onclick={handleNavigate}>
+        <span class="icon-health"></span> Health Assistant
+      </button>
+      <button class="nav-btn" onclick={navigateToMedicines}>
+        <span class="icon-stock"></span> Medicine Stock
+      </button>
+    </section>
+      <!--  
+    <section class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 section-card">
+      <lightning-button class="tile-btn" label="Health Assistant" onclick={handleNavigate} variant="brand"></lightning-button>
+    </section>
+
+    <section class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 section-card">
+      <lightning-button class="tile-btn" label="Medicine Stock" onclick={navigateToMedicines} variant="brand"></lightning-button>
+    </section>
+-->
+    <section class="welcome-card">
+      <div class="main-container">
+      
+        <div>
+          
+          <p class="health-status">Health Overview</p>
+          <br>
+          <h3>❤️ Heart Rate</h3>
+          <div class="heart-stat">-- bpm  ~ Connect Device</div>
+          <br>
+          <h3>🩸 Blood Sugar</h3>
+          <div class="stat-value">110 mg/dL ~ Connect Whoop</div>
+          <br>
+          <h3>⏱ Blood Pressure</h3>
+          <div class="stat-value">120/80 mmHg ~ Connect Whoop</div>
+
+        </div>
+      
+      </div>
+    </section>
+
+
+        
+    </div>
+    </lightning-card>
+</template>
